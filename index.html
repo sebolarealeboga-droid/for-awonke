@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hope, I have a question</title>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#8e1430;color:#fff4f1;font-family:"Gochi Hand",cursive;text-align:center;overflow:hidden}
+main{padding:24px;max-width:420px}
+h1{font-size:2.6rem;font-weight:400;line-height:1.15;margin:0 0 24px}
+p{font-size:1.5rem;line-height:1.4}
+button{font:inherit;font-size:1.6rem;margin:8px;padding:10px 32px;border-radius:40px;border:2px solid #fff4f1;background:none;color:inherit;cursor:pointer}
+#yes{background:#fff4f1;color:#8e1430}
+.h{position:fixed;bottom:-40px;font-size:28px;animation:up 4s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh)}}
+</style>
+</head>
+<body>
+<main id="m">
+  <h1>You said I never asked you 👀</h1>
+  <p>So let me fix that. I know we're far right now, but I don't want you wondering what we are tomorrow, next week or next month.</p>
+  <h1>Hope, will you be my girl? ❤️</h1>
+  <button id="yes">Yes</button>
+  <button id="think">Let me think</button>
+  <p id="note" aria-live="polite"></p>
+</main>
+<script>
+document.getElementById('think').onclick = function () {
+  document.getElementById('note').textContent = "Take your time. I'm not going anywhere.";
+};
+document.getElementById('yes').onclick = function () {
+  document.getElementById('m').innerHTML = "<h1>Best answer ever 🥹❤️</h1><p>Screenshot this and send it to me.<br>RK</p>";
+  for (let i = 0; i < 40; i++) {
+    const h = document.createElement('span');
+    h.className = 'h';
+    h.textContent = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDelay = Math.random() * 2 + 's';
+    document.body.appendChild(h);
+  }
+};
+</script>
+</body>
+</html>
